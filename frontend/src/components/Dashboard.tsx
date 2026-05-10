@@ -21,34 +21,76 @@ interface Report {
 
 const Dashboard: React.FC = () => {
   const [report, setReport] = useState<Report | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [username, setUsername] = useState<string>('');
+  const [password, setPassword] = useState<string>('');
 
-  useEffect(() => {
-    const fetchReport = async () => {
-      try {
-        // Assuming the backend is running on 127.0.0.1:8000
-        const response = await axios.get('http://127.0.0.1:8000/report/daily');
-        setReport(response.data);
-        setLoading(false);
-      } catch (err) {
-        setError('Failed to fetch daily report. Make sure the backend is running.');
-        setLoading(false);
-      }
-    };
+  const fetchReport = async () => {
+    if (!username || !password) {
+      setError('Please enter both username and password.');
+      return;
+    }
 
-    fetchReport();
-  }, []);
-
-  if (loading) return <div>Loading report...</div>;
-  if (error) return <div style={{ color: 'red' }}>{error}</div>;
-  if (!report) return <div>No report data available.</div>;
+    setLoading(true);
+    setError(null);
+    try {
+      // Sending credentials as query parameters to the backend
+      const response = await axios.get('http://127.0.0.1:8000/report/daily', {
+        params: { username, password }
+      });
+      setReport(response.data);
+      setLoading(false);
+    } catch (err) {
+      setError('Failed to fetch daily report. Make sure the backend is running and credentials are correct.');
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="dashboard">
-      <h2>Daily Investment Report - {report.report_date}</h2>
+      <div className="credentials-form" style={{ marginBottom: '30px', padding: '20px', border: '1px solid #eee', borderRadius: '8px' }}>
+        <h3>Enter NTREIS / MLS Credentials</h3>
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+          <input 
+            type="text" 
+            placeholder="Username" 
+            value={username} 
+            onChange={(e) => setUsername(e.target.value)}
+            style={{ padding: '8px', borderRadius: '4px', border: '1px solid #ccc' }}
+          />
+          <input 
+            type="password" 
+            placeholder="Password" 
+            value={password} 
+            onChange={(e) => setPassword(e.target.value)}
+            style={{ padding: '8px', borderRadius: '4px', border: '1px solid #ccc' }}
+          />
+          <button 
+            onClick={fetchReport} 
+            disabled={loading}
+            style={{ 
+              padding: '10px 20px', 
+              backgroundColor: '#2b6cb0', 
+              color: 'white', 
+              border: 'none', 
+              borderRadius: '4px',
+              cursor: 'pointer'
+            }}
+          >
+            {loading ? 'Fetching...' : 'Fetch Daily Report'}
+          </button>
+        </div>
+      </div>
+
+      {loading && <div>Loading report... (This may take a few seconds)</div>}
+      {error && <div style={{ color: 'red', marginBottom: '20px' }}>{error}</div>}
       
-      <div className="summary-cards" style={{ display: 'flex', gap: '20px', marginBottom: '20px' }}>
+      {report && (
+        <>
+          <h2>Daily Investment Report - {report.report_date}</h2>
+          
+          <div className="summary-cards" style={{ display: 'flex', gap: '20px', marginBottom: '20px' }}>
         <div style={{ padding: '20px', border: '1px solid #ccc', borderRadius: '8px' }}>
           <h3>Total Analyzed</h3>
           <p style={{ fontSize: '24px', fontWeight: 'bold' }}>{report.total_properties}</p>

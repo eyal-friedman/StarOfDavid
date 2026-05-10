@@ -22,16 +22,20 @@ def read_root():
     return {"message": "StarOfDavid API is running"}
 
 @app.get("/report/daily")
-def get_daily_report():
+def get_daily_report(username: str = None, password: str = None):
     """
     Triggers the full workflow: Scrape -> Analyze -> Report.
     """
     try:
-        # 1. Scrape data (using stubs for now)
+        # 1. Scrape data
+        # Use provided credentials if available, otherwise fall back to settings
+        scrape_user = username if username else settings.MLS_USERNAME
+        scrape_pass = password if password else settings.MLS_PASSWORD
+
         mls_data = fetch_property_data(
             platform="MLS",
-            username=settings.MLS_USERNAME,
-            password=settings.MLS_PASSWORD,
+            username=scrape_user,
+            password=scrape_pass,
             url="http://example-mls.com"
         )
         
