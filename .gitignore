@@ -1,0 +1,32 @@
+.env
+__pycache__/
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.vscode/
+*.log
+*.swp
+*.DS_Store
+# GCP specific
+*.json # Potentially service account keys - be careful!
+# Node specific
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+# build artifacts
+dist/
+build/
+.next/
+.nuxt/
+# OS generated files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+requests
+playwright # or selenium
+beautifulsoup4
+sqlalchemy
+psycopg2-binary # or other db driver
+pydantic-settings # Added for config
