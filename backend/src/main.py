@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from typing import List
 from src.core.config import settings
 from src.services.web_scraper import fetch_property_data
@@ -7,12 +8,21 @@ from src.services.reporting import generate_daily_report
 
 app = FastAPI(title="StarOfDavid API")
 
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], # Allow all origins for the local prototype
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 @app.get("/")
-async def read_root():
+def read_root():
     return {"message": "StarOfDavid API is running"}
 
 @app.get("/report/daily")
-async def get_daily_report():
+def get_daily_report():
     """
     Triggers the full workflow: Scrape -> Analyze -> Report.
     """
@@ -44,7 +54,7 @@ async def get_daily_report():
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/analyze")
-async def analyze_property_endpoint(property_data: dict, avg_comp_price: float = 200000):
+def analyze_property_endpoint(property_data: dict, avg_comp_price: float = 200000):
     """
     Analyzes a single property.
     """

@@ -27,8 +27,8 @@ const Dashboard: React.FC = () => {
   useEffect(() => {
     const fetchReport = async () => {
       try {
-        // Assuming the backend is running on localhost:8000
-        const response = await axios.get('http://localhost:8000/report/daily');
+        // Assuming the backend is running on 127.0.0.1:8000
+        const response = await axios.get('http://127.0.0.1:8000/report/daily');
         setReport(response.data);
         setLoading(false);
       } catch (err) {

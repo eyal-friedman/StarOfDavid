@@ -17,8 +17,11 @@ def fetch_property_data(platform: str, username: str, password: str, url: str):
         page = context.new_page()
         
         try:
-            print(f"Navigating to {platform} at {url}...")
-            page.goto(url)
+            if "example" not in url:
+                print(f"Navigating to {platform} at {url}...")
+                page.goto(url)
+            else:
+                print(f"Skipping navigation for dummy URL: {url}")
             
             # --- LOGIN PHASE ---
             # NOTE: These selectors are placeholders and MUST be updated for the actual platforms
