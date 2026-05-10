@@ -1,51 +1,69 @@
 # StarOfDavid - Investment Property Analysis Application
 
-StarOfDavid is an automated platform designed to identify, analyze, and report on real estate investment opportunities. It specifically targets properties listed on MLS and NTRIES databases that have been on the market for 30 days or more.
+StarOfDavid is an automated platform designed to identify, analyze, and report on real estate investment opportunities. It targets properties listed on MLS and NTREIS databases that have been on the market for 30 days or more.
 
-## Key Features
+## 🚀 Key Features
 
-- **Automated Data Extraction:** Scrapes MLS and NTRIES platforms for property listings.
-- **Advanced Analysis:** Evaluates property costs, market comparables, and historical data to identify investment potential.
-- **Daily Reporting:** Generates comprehensive daily reports with strategic investment recommendations.
-- **Modern UI:** Interactive dashboard for visualizing property data and analysis results.
-- **Cloud-Ready:** Designed for deployment on Google Cloud Platform with scalable storage and compute.
+- **Interactive Dashboard:** Modern React-based UI for managing and viewing reports.
+- **On-Demand Scaping:** Enter your MLS/NTREIS credentials directly in the UI to trigger fresh data extraction.
+- **Smart Analysis Engine:** Evaluates properties based on Days on Market (DOM), price reductions, and market comparables.
+- **Investment Scoring:** Each property is assigned a score (1-10) and a recommended strategy (e.g., Fix & Flip, Rental).
+- **Daily Reporting:** Aggregated summaries of market trends and the best identified opportunities.
 
-## Project Structure
+## 🛠️ Tech Stack
 
-- `backend/`: Python FastAPI application handling data extraction, analysis, and API services.
-- `frontend/`: React with TypeScript frontend for the user dashboard.
-- `docs/`: Project documentation, including design and implementation plans.
-- `gcp/`: Placeholder for Google Cloud Platform infrastructure configurations.
+- **Frontend:** React, TypeScript, Vite, Axios.
+- **Backend:** Python, FastAPI, Playwright (for automation), SQLAlchemy.
+- **Database:** PostgreSQL (Cloud SQL ready), SQLite (local testing).
+- **Cloud:** Designed for Google Cloud Platform (Cloud Run, Cloud SQL).
 
-## Getting Started
+## 📁 Project Structure
+
+- `backend/`: FastAPI application containing services for scraping, analysis, and reporting.
+- `frontend/`: React application providing the user dashboard.
+- `docs/`: Technical documentation, design specifications, and user guides.
+- `gcp/`: Configuration placeholders for Google Cloud infrastructure.
+
+## 💻 Getting Started
 
 ### Prerequisites
+- Python 3.10+
+- Node.js 18+ & npm
+- [Git](https://git-scm.com/)
 
-- Python 3.9+
-- Node.js & npm
-- Google Cloud Project (for cloud features)
+### 1. Backend Setup
+```bash
+cd backend
+pip install -r requirements.txt
+python -m playwright install chromium
+```
+Create a `.env` file based on `.env.example`.
 
-### Local Development
+### 2. Frontend Setup
+```bash
+cd frontend
+npm install
+```
 
-#### Backend
+### 3. Running Locally
+**Start Backend:**
+```bash
+cd backend
+uvicorn src.main:app --reload --port 8000
+```
 
-1.  Navigate to `backend/`.
-2.  Install dependencies: `pip install -r requirements.txt`.
-3.  Set up your environment variables in a `.env` file (see `.env.example`).
-4.  Run the server: `uvicorn src.main:app --reload`.
+**Start Frontend:**
+```bash
+cd frontend
+npm run dev
+```
+Open [http://localhost:5173](http://localhost:5173) (or the port shown in your terminal).
 
-#### Frontend
-
-1.  Navigate to `frontend/`.
-2.  Install dependencies: `npm install`.
-3.  Run the development server: `npm run dev`.
-
-## Documentation
-
+## 📖 Documentation
 - [Design Document](docs/design.md)
+- [User Manual](docs/USER_MANUAL.md)
 - [Implementation Plan](docs/implementation_plan.md)
-- [Contributing Guidelines](CONTRIBUTING.md)
+- [Contributing](CONTRIBUTING.md)
 
-## License
-
-This project is licensed under the [MIT License](LICENSE).
+## 📄 License
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
